@@ -1,4 +1,4 @@
-#Simulacao do Protocolo BB84 em Condicoes Realistas
+# Simulacao do Protocolo BB84 em Condicoes Realistas
 
 Contexto e Motivacao do Projeto
 Este projeto foi desenvolvido no ambito da disciplina de Introducao a Computacao Quantica da Universidade Federal do Ceara. O trabalho aborda a distribuicao quantica de chaves, uma das aplicacoes mais consolidadas da area de informacao quantica, com foco no protocolo BB84 proposto originalmente por Charles Bennett e Gilles Brassard em 1984.
