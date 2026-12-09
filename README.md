@@ -1,57 +1,62 @@
-# Simulacao do Protocolo BB84 em Condicoes Realistas
+# Simulação do Protocolo BB84 em Condições Realistas
 
-Contexto e Motivacao do Projeto
-Este projeto foi desenvolvido no ambito da disciplina de Introducao a Computacao Quantica da Universidade Federal do Ceara. O trabalho aborda a distribuicao quantica de chaves, uma das aplicacoes mais consolidadas da area de informacao quantica, com foco no protocolo BB84 proposto originalmente por Charles Bennett e Gilles Brassard em 1984.
+## Contexto e Motivação do Projeto
+Este projeto foi desenvolvido no âmbito da disciplina de Introdução à Computação Quântica da Universidade Federal do Ceará. O trabalho aborda a distribuição quântica de chaves, uma das aplicações mais consolidadas da área de informação quântica, com foco no protocolo BB84 proposto originalmente por Charles Bennett e Gilles Brassard em 1984.
 
-Diferente das abordagens puramente teoricas que assumem canais de comunicacao perfeitos, este estudo modela um ambiente fisico realista. Na pratica, sistemas opticos utilizados para transmitir qubits sofrem atenuacao nas fibras opticas, imperfeicoes nos detectores e interacoes indesejadas com o ambiente que causam decoerencia. O objetivo do projeto e analisar como essas limitacoes fisicas afetam a seguranca do protocolo, contrastando a comunicacao quantica com a criptografia classica e avaliando a capacidade de detectar um espião em meio ao ruido natural do canal.
+Diferente das abordagens puramente teóricas que assumem canais de comunicação perfeitos, este estudo modela um ambiente físico realista. Na prática, sistemas ópticos utilizados para transmitir qubits sofrem atenuação nas fibras ópticas, imperfeições nos detectores e interações indesejadas com o ambiente que causam decoerência. O objetivo do projeto é analisar como essas limitações físicas afetam a segurança do protocolo, contrastando a comunicação quântica com a criptografia clássica e avaliando a capacidade de detectar um espião em meio ao ruído natural do canal.
 
-Fundamentacao Teorica e Comparacao Classica
-Na criptografia classica moderna, como nos algoritmos RSA ou Diffie-Hellman, a seguranca baseia-se na dificuldade computacional de resolver problemas matematicos complexos, como a fatoracao de numeros inteiros muito grandes. Nesse paradigma, um invasor pode interceptar e copiar silenciosamente todo o trafego de dados na rede sem deixar vestigios fisicos, armazenando as informacoes para decifra-las no futuro caso obtenha maior poder computacional.
+## Fundamentação Teórica e Comparação Clássica
+Na criptografia clássica moderna, como nos algoritmos RSA ou Diffie-Hellman, a segurança baseia-se na dificuldade computacional de resolver problemas matemáticos complexos, como a fatoração de números inteiros muito grandes. Nesse paradigma, um invasor pode interceptar e copiar silenciosamente todo o tráfego de dados na rede sem deixar vestígios físicos, armazenando as informações para decifrá-las no futuro caso obtenha maior poder computacional.
 
-O protocolo BB84 oferece seguranca incondicional fundamentada nas leis da mecanica quantica, especificamente no principio da indeterminacao e no teorema da nao-clonagem. Como um estado quantico desconhecido nao pode ser copiado perfeitamente e qualquer tentativa de medicao perturba o sistema, a presenca de um interceptador altera estatisticamente os estados recebidos. Isso permite que os usuarios legitimos detectem a espionagem antes de utilizar a chave criptografica.
+O protocolo BB84 oferece segurança incondicional fundamentada nas leis da mecânica quântica, especificamente no princípio da indeterminação e no teorema da não-clonagem. Como um estado quântico desconhecido não pode ser copiado perfeitamente e qualquer tentativa de medição perturba o sistema, a presença de um interceptador altera estatisticamente os estados recebidos. Isso permite que os usuários legítimos detectem a espionagem antes de utilizar a chave criptográfica.
 
-Estrutura e Explicacao Detalhada do Codigo
-O codigo foi implementado em Python no arquivo bb84_realista.py utilizando o formalismo de matrizes densidade, que permite representar tanto estados quanticos puros quanto misturas estatisticas geradas pelo ruido. Abaixo esta a descricao de cada componente do programa:
+## Estrutura e Explicação Detalhada do Código
+O código foi implementado em Python no arquivo bb84_realista.py utilizando o formalismo de matrizes densidade, que permite representar tanto estados quânticos puros quanto misturas estatísticas geradas pelo ruído. Abaixo está a descrição de cada componente do programa:
 
-1. Definicao de Operadores e Projetores
-No inicio do arquivo, sao construidas as matrizes complexas fundamentais usando a biblioteca numpy. Define-se a porta logica quantica de Hadamard e os vetores de estado da base computacional. A partir deles, sao criados os operadores de projecao ortogonal para duas bases distintas: a base retilinea Z e a base diagonal X. Esses projetores sao armazenados em um dicionario para serem consultados durante a preparacao e a medicao dos estados.
+### 1. Definição de Operadores e Projetores
+No início do arquivo, são construídas as matrizes complexas fundamentais usando a biblioteca numpy. Define-se a porta lógica quântica de Hadamard e os vetores de estado da base computacional. A partir deles, são criados os operadores de projeção ortogonal para duas bases distintas: a base retilínea Z e a base diagonal X. Esses projetores são armazenados em um dicionário para serem consultados durante a preparação e a medição dos estados.
 
-2. Funcao medir_qubit
-Esta funcao simula o postulado da medicao projetiva da mecanica quantica. Ela recebe a matriz densidade atual do qubit, a base escolhida pelo receptor e um gerador de numeros aleatorios. A probabilidade de obter o resultado zero e calculada pelo traco do produto entre o projetor correspondente e a matriz densidade. Com base nessa probabilidade, o resultado binario e sorteado e o estado do sistema e atualizado para o projetor correspondente, simulando o colapso da funcao de onda.
+### 2. Função medir_qubit
+Esta função simula o postulado da medição projetiva da mecânica quântica. Ela recebe a matriz densidade atual do qubit, a base escolhida pelo receptor e um gerador de números aleatórios. A probabilidade de obter o resultado zero é calculada pelo traço do produto entre o projetor correspondente e a matriz densidade. Com base nessa probabilidade, o resultado binário é sorteado e o estado do sistema é atualizado para o projetor correspondente, simulando o colapso da função de onda.
 
-3. Funcao canal_quantico
-Modela as imperfeicoes fisicas do meio de transmissao entre o emissor e o receptor. Primeiramente, verifica se o foton foi perdido durante o trajeto de acordo com a probabilidade de perda definida. Caso o foton sobreviva, aplica-se o canal de despolarizacao, que substitui o estado quantico original por um estado maximamente misto proporcional a matriz identidade com uma determinada probabilidade de ruido.
+### 3. Função canal_quantico
+Modela as imperfeições físicas do meio de transmissão entre o emissor e o receptor. Primeiramente, verifica se o fóton foi perdido durante o trajeto de acordo com a probabilidade de perda definida. Caso o fóton sobreviva, aplica-se o canal de despolarização, que substitui o estado quântico original por um estado maximamente misto proporcional à matriz identidade com uma determinada probabilidade de ruído.
 
-4. Funcao entropia_binaria
-Calcula a entropia de Shannon para uma variavel aleatoria binaria a partir da taxa de erro observada. Essa medida quantifica a incerteza residual e o limite maximo de informacao que pode ter vazado para o ambiente ou para um possivel invasor.
+### 4. Função entropia_binaria
+Calcula a entropia de Shannon para uma variável aleatória binária a partir da taxa de erro observada. Essa medida quantifica a incerteza residual e o limite máximo de informação que pode ter vazado para o ambiente ou para um possível invasor.
 
-5. Funcao simular_bb84
+### 5. Função simular_bb84
 Executa uma rodada completa do protocolo entre Alice, Bob e opcionalmente Eva. O fluxo interno ocorre nas seguintes etapas:
-* Geracao aleatoria dos bits e das bases de Alice, Bob e Eva.
-* Preparacao de cada pulso quantico por Alice na forma de uma matriz densidade pura.
-* Interceptacao opcional por Eva, que realiza um ataque do tipo interceptar e reenviar, medindo o qubit em uma base aleatoria e enviando o estado colapsado adiante.
-* Passagem do pulso pelo canal quantico ruidoso e com perdas.
-* Medicao dos pulsos que chegam ao destino por Bob em bases escolhidas aleatoriamente.
-* Peneiramento classico, onde Alice e Bob comparam suas bases e mantem apenas os bits em que ambos utilizaram a mesma base de preparacao e medicao.
-* Estimacao de parametros, onde metade dos bits peneirados e sacrificada e comparada publicamente para calcular a taxa de erro de bit quantico. Se essa taxa ultrapassar o limiar teorico de seguranca de 11 por cento estabelecido por Shor e Preskill, a comunicacao e abortada.
-* Calculo da taxa liquida de chave secreta por pulso enviado, descontando os bits perdidos, os bits descartados no peneiramento, os bits revelados no teste e os bits gastos na etapa de amplificacao de privacidade.
 
-6. Funcao gerar_analise_grafica
-Realiza uma simulacao estatistica de Monte Carlo. O codigo varre diferentes intensidades de ruido de despolarizacao, variando de zero a trinta por cento, e executa cem repeticoes independentes para cada nivel de ruido, tanto no cenario seguro quanto no cenario sob ataque. Ao final, calcula as medias de erro, taxa de chave, probabilidade de deteccao do invasor e probabilidade de falso alarme, exportando os resultados em uma figura com tres graficos comparativos.
+* Geração aleatória dos bits e das bases de Alice, Bob e Eva.
+* Preparação de cada pulso quântico por Alice na forma de uma matriz densidade pura.
+* Interceptação opcional por Eva, que realiza um ataque do tipo interceptar e reenviar, medindo o qubit em uma base aleatória e enviando o estado colapsado adiante.
+* Passagem do pulso pelo canal quântico ruidoso e com perdas.
+* Medição dos pulsos que chegam ao destino por Bob em bases escolhidas aleatoriamente.
+* Peneiramento clássico, onde Alice e Bob comparam suas bases e mantêm apenas os bits em que ambos utilizaram a mesma base de preparação e medição.
+* Estimação de parâmetros, onde metade dos bits peneirados é sacrificada e comparada publicamente para calcular a taxa de erro de bit quântico. Se essa taxa ultrapassar o limiar teórico de segurança de 11 por cento estabelecido por Shor e Preskill, a comunicação é abortada.
+* Cálculo da taxa líquida de chave secreta por pulso enviado, descontando os bits perdidos, os bits descartados no peneiramento, os bits revelados no teste e os bits gastos na etapa de amplificação de privacidade.
 
-Requisitos e Instalacao
-O projeto requer Python 3 e as bibliotecas numpy para manipulacao matricial e matplotlib para visualizacao grafica. Para instalar as dependencias, execute o comando abaixo no terminal:
+### 6. Função gerar_analise_grafica
+Realiza uma simulação estatística de Monte Carlo. O código varre diferentes intensidades de ruído de despolarização, variando de zero a trinta por cento, e executa cem repetições independentes para cada nível de ruído, tanto no cenário seguro quanto no cenário sob ataque. Ao final, calcula as médias de erro, taxa de chave, probabilidade de detecção do invasor e probabilidade de falso alarme, exportando os resultados em uma figura com três gráficos comparativos.
 
+## Requisitos e Instalação
+O projeto requer Python 3 e as bibliotecas numpy para manipulação matricial e matplotlib para visualização gráfica. Para instalar as dependências, execute o comando abaixo no terminal:
+
+```bash
 pip install numpy matplotlib
+```
 
-Como Executar
-Com o arquivo bb84_realista.py salvo no diretorio local, inicie a simulacao executando:
+## Como Executar
+Com o arquivo bb84_realista.py salvo no diretório local, inicie a simulação executando:
 
+```bash
 python bb84_realista.py
+```
 
-Interpretacao dos Resultados
-Ao rodar o script, o terminal exibira o resultado numerico de uma transmissao unica de cinco mil pulsos, informando a taxa de erro medida e a eficiencia de geracao de chave. Em seguida, sera criado o arquivo de imagem resultados_bb84.png contendo tres paineis:
+## Interpretação dos Resultados
+Ao rodar o script, o terminal exibirá o resultado numérico de uma transmissão única de cinco mil pulsos, informando a taxa de erro medida e a eficiência de geração de chave. Em seguida, será criado o arquivo de imagem resultados_bb84.png contendo três painéis:
 
-* O primeiro grafico demonstra que a presenca de Eva eleva a taxa de erro basal para pelo menos 25 por cento mesmo em canais sem ruido, tornando a espionagem facilmente detectavel frente ao limiar de 11 por cento.
-* O segundo grafico ilustra como a taxa de geracao de bits seguros cai conforme o ruido natural do canal aumenta, chegando a zero quando o ruido atinge patamares criticos.
-* O terceiro grafico evidencia o compromisso estatistico em amostras finitas, mostrando que niveis muito altos de ruido natural provocam flutuacoes que geram falsos alarmes, levando o sistema a abortar comunicacoes legitimas.
+* O primeiro gráfico demonstra que a presença de Eva eleva a taxa de erro basal para pelo menos 25 por cento mesmo em canais sem ruído, tornando a espionagem facilmente detectável frente ao limiar de 11 por cento.
+* O segundo gráfico ilustra como a taxa de geração de bits seguros cai conforme o ruído natural do canal aumenta, chegando a zero quando o ruído atinge patamares críticos.
+* O terceiro gráfico evidencia o compromisso estatístico em amostras finitas, mostrando que níveis muito altos de ruído natural provocam flutuações que geram falsos alarmes, levando o sistema a abortar comunicações legítimas.
